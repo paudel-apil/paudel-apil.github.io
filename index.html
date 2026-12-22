@@ -148,7 +148,7 @@ nav{display:flex;gap:inherit}
 </div>
 
 <section id="work" class="band"><div class="wrap">
-  <div class="top"><h2>Work</h2><p>More on <a href="https://github.com/paudel-apil?tab=repositories">GitHub</a>.</p></div>
+  <div class="top"><h2>Work</h2><p>Mostly language: Nepali speech, and text that sorts itself. More on <a href="https://github.com/paudel-apil?tab=repositories">GitHub</a> and <a href="https://huggingface.co/paudelapil">Hugging Face</a>.</p></div>
   <div id="list"></div>
 </div></section>
 
@@ -190,16 +190,16 @@ nav{display:flex;gap:inherit}
 <script>
 /* ---------- content: edit this block to change the site ---------- */
 // icon is an SVG path drawn in a 100 by 100 box; links are [label, address]
-const GH='https://github.com/paudel-apil/';
+const GH='https://github.com/paudel-apil/',HF='https://huggingface.co/';
 const PROJECTS=[
+ {id:'nepali-asr',name:'Nepali ASR',line:'Writes down spoken Nepali and tells the speakers apart.',more:'AI4Bharat’s IndicConformer, fine-tuned on more than 250 hours of Nepali speech, turns audio into Devanagari text, and speaker diarization splits a recording by who is talking. A three-second clip takes about a tenth of a second on a GPU.',tech:'NeMo, IndicConformer, PyTorch, FastAPI',links:[['Code',GH+'nepali-voice'],['Dataset',HF+'datasets/paudelapil/nepali_asr_data']],icon:'M38 24a12 12 0 0 1 24 0v20a12 12 0 0 1-24 0zM26 42a24 24 0 0 0 48 0M50 66v16M36 84h28'},
+ {id:'nepali-tts',name:'Nepali TTS',line:'Reads Nepali text aloud in 24 voices.',more:'A VITS model fine-tuned for 200,000 steps with a new Nepali phoneme frontend. Speech recognition reads its main voices back with under 4% character error, and it runs three times faster than real time on two CPU threads. A Matcha-TTS model with five voices speaks for the voice agent.',tech:'VITS, Matcha-TTS, HiFi-GAN, espeak-ng',links:[['Model',HF+'paudelapil/nepali_tts'],['Dataset',HF+'datasets/paudelapil/TTS_Single_speaker_dataset'],['Checkpoints','https://huggingface.co/models?author=paudelapil&search=nepali']],icon:'M14 40h16l20-17v54L30 60H14zM64 38q9 12 0 24M76 27q17 23 0 46'},
+ {id:'voice-agent',name:'Voice Agent',line:'Holds a spoken conversation in Nepali.',more:'Call it from a browser or a phone. The ASR model hears you, an LLM writes the reply sentence by sentence, and the TTS model speaks it. You can cut in mid-sentence, and on a GPU it starts answering about a second after you stop.',tech:'LiveKit, Groq, FastAPI, Docker',links:[['Code',GH+'nepali-voice']],icon:'M16 20h68v46H48L30 82V66H16zM32 41v4M41 36v14M50 31v24M59 36v14M68 41v4'},
  {id:'tech-triage',name:'Tech Triage',line:'Sorts IT support tickets and suggests a fix.',more:'Each ticket is matched to one of 45 intent categories, given a priority and a department, and returned with a plan to resolve it and similar past tickets.',tech:'BGE-M3, XGBoost, Qdrant, FastAPI, Reflex',links:[['Code',GH+'Tech_Triage']],icon:'M14 30h72v13a7 7 0 0 0 0 14v13H14V57a7 7 0 0 0 0-14zM60 30v8M60 46v8M60 62v8M28 50h18'},
  {id:'ticket-assistant',name:'Ticket Assistant',line:'Finds the categories in support tickets without labels.',more:'Clustering groups tickets by meaning, and vector search brings up similar ones from the past. It runs as an API with a small web interface.',tech:'UMAP, HDBSCAN, Qdrant, FastAPI, Streamlit',links:[['Code',GH+'Customer_Support_Ticket_Assistant']],icon:'M42 16a26 26 0 1 0 0 52a26 26 0 1 0 0-52M61 61l24 24M34 36h.1M50 36h.1M42 50h.1'},
- {id:'nepse-signals',name:'NEPSE Signals',line:'Reads Nepal Stock Exchange charts and scores them.',more:'Technical indicators, candlestick patterns and an LSTM each score a stock, and the scores combine into one bullish or bearish signal. It is a probability, not advice.',tech:'Python, LSTM, Streamlit',links:[['Code',GH+'NEPSE_signal_indicator']],icon:'M26 24v12M26 64v12M18 36h16v28H18zM50 12v14M50 52v14M42 26h16v26H42zM74 32v14M74 72v14M66 46h16v26H66z'},
- {id:'gesture-volume',name:'Gesture Volume',line:'Turns the volume up and down with two fingers.',more:'A webcam tracks the hand, and the gap between thumb and index finger sets the system volume.',tech:'Python, OpenCV, MediaPipe',links:[['Code',GH+'Gesture_Volume_Control']],icon:'M14 40h16l20-17v54L30 60H14zM64 38q9 12 0 24M76 27q17 23 0 46'},
- {id:'pose-tracker',name:'Pose Tracker',line:'Follows a body on camera, joint by joint.',more:'It finds the body’s landmarks in each webcam frame and draws the skeleton over the live picture.',tech:'Python, OpenCV, MediaPipe',links:[['Code',GH+'Pose_Tracker']],icon:'M50 12a8 8 0 1 0 0 16a8 8 0 1 0 0-16M50 38v24M22 42h56M50 62L34 88M50 62l16 26'},
- {id:'cartpole',name:'CartPole',line:'An agent that learns to balance a pole.',more:'It starts with no idea how the game works and improves by playing, using a method called proximal policy optimisation.',tech:'Python, OpenAI Gym, Stable-Baselines',links:[['Code',GH+'CartPole_DRL']],icon:'M26 56h48v18H26zM50 56L66 14M36 84h.1M64 84h.1'}
+ {id:'nepse-signals',name:'NEPSE Signals',line:'Reads Nepal Stock Exchange charts and scores them.',more:'Technical indicators, candlestick patterns and an LSTM each score a stock, and the scores combine into one bullish or bearish signal. It is a probability, not advice.',tech:'Python, LSTM, Streamlit',links:[['Code',GH+'NEPSE_signal_indicator']],icon:'M26 24v12M26 64v12M18 36h16v28H18zM50 12v14M50 52v14M42 26h16v26H42zM74 32v14M74 72v14M66 46h16v26H66z'}
 ];
-const LAYERS=[['the interface','React, Flutter, Streamlit'],['the APIs','FastAPI, Django, WebSockets'],['the models','PyTorch, LLMs, NeMo, OpenCV'],['the data and machines','PostgreSQL, Qdrant, Docker, Linux']];
+const LAYERS=[['the interface','Reflex, Streamlit, Flutter'],['the APIs','FastAPI, Django, WebSockets'],['the models','PyTorch, LLMs, NeMo, OpenCV'],['the data and machines','PostgreSQL, Qdrant, Docker, Linux']];
 const DEVICES={
  keypad:{name:'Keypad',h:'Press any key',hint:'Six projects sit under these keys. Click one, or just type. Turn the knob to change the plastic.',parts:['Keycaps','Switches','Board','Case']},
  handheld:{name:'Handheld',h:'Press start',hint:'Browse the projects with the arrows and open one with A. Start begins a game of snake, where the food is projects.',parts:['Front','Screen','Board','Case']},
