@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apil Paudel</title>
+<meta name="description" content="Apil Paudel builds machine-learning projects you can use: support-ticket triage, NEPSE stock signals and camera tools. An interactive 3D portfolio.">
+<link rel="canonical" href="https://paudel-apil.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Apil Paudel">
+<meta property="og:description" content="Machine-learning projects you can use, on a see-through keypad you can press.">
+<meta property="og:url" content="https://paudel-apil.github.io/">
+<meta property="og:image" content="https://paudel-apil.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#03132e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@400;500;600;700;800&display=swap">
+<style>
+/* lite and deep swap roles between the day and night themes; the script sets both from the chosen plastic */
+:root{color-scheme:light dark;--lite:#ffc9d8;--deep:#2e0814;--bg:light-dark(var(--lite),var(--deep));--ink:light-dark(var(--deep),var(--lite));--rule:color-mix(in srgb,var(--ink) 28%,transparent)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "National Park","Nunito","Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(56px,9.4vw,136px);line-height:.86;letter-spacing:-.035em}
+h2{font-size:clamp(36px,4.6vw,64px)}
+h3{font-size:clamp(28px,2.6vw,38px)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
+.wrap{width:min(1240px,100% - max(40px,8vw));margin-inline:auto}
+
+header{position:absolute;inset:0 0 auto;z-index:3}
+header .wrap{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);height:72px}
+header a,header button{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+header a:hover,header button:hover{text-decoration:underline}
+header .wrap>a{margin-right:auto;font-weight:800;font-size:20px}
+
+/* stage: one sticky canvas behind the hero and the stack section */
+#stage{position:relative}
+#hold{position:absolute;inset:0}
+#gl{position:sticky;top:0;display:block;width:100%;height:100svh;touch-action:pan-y;cursor:grab}
+#gl.hot{cursor:pointer}#gl.wind{cursor:ew-resize}#gl.drag{cursor:grabbing}
+#stage section{position:relative;pointer-events:none}
+#stage :is(a,button){pointer-events:auto}
+#hero{height:100svh;min-height:600px}
+#hero .wrap{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(88px,13svh,130px) clamp(16px,3svh,28px)}
+#hero h1{width:min-content}
+#out{width:min(35ch,36vw);min-height:150px;margin-top:auto;margin-bottom:clamp(14px,3svh,28px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+#out h2{font-size:clamp(28px,2.8vw,40px)}
+#out a,#out button{font-weight:700;text-decoration:underline;text-decoration-thickness:2px}
+#out>a{display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
+
+#bar{display:flex;align-items:center;justify-content:space-between;gap:8px 28px}
+#devs,#cols{display:flex;pointer-events:auto}
+#devs{gap:22px}
+#devs button{min-height:44px;font-size:19px;font-weight:700;border-bottom:3px solid transparent}
+#devs button:hover{border-color:var(--rule)}#devs button[aria-pressed=true]{border-color:var(--ink)}
+#cols button{width:44px;height:44px;display:grid;place-items:center;flex:none}
+#cols i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--p) 0 46%,var(--g) 48%);border:2px solid var(--rule);transition:transform .15s}
+#cols button:hover i{transform:scale(1.15)}#cols button[aria-pressed=true] i{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+#deck{position:fixed;right:20px;bottom:20px;z-index:5;min-height:48px;padding:0 20px;border-radius:24px;background:var(--ink);color:var(--bg);font-weight:700}
+#deck[hidden]{display:none}
+
+#stack{height:380svh}
+#stack .wrap{position:sticky;top:0;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,4svh,40px)}
+#stack h2{max-width:9em}
+#rows{width:min(430px,42vw)}
+#rows button{display:block;width:100%;padding:14px 0;border-top:2px solid var(--rule);opacity:.72;transition:opacity .2s}
+#rows b{display:block;font-size:24px;font-weight:800;line-height:1.2}
+#rows button[aria-current=true]{opacity:1;border-color:var(--ink)}
+#rows button[aria-current=true] b::after{content:"";display:inline-block;width:.55em;height:.55em;margin-left:.45em;border-radius:50%;background:var(--ink)}
+
+.band{padding-block:clamp(72px,10vw,150px)}
+#work .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(24px,4vw,56px)}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,80px)}
+article{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:center;padding-block:clamp(20px,2.6vw,36px);border-top:2px solid var(--rule);scroll-margin-top:24px}
+article canvas{display:block;width:100%;aspect-ratio:1;cursor:pointer}
+article svg{display:none;width:60%;margin:auto;fill:none;stroke:currentColor;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.flat article svg{display:block}.flat #bar{display:none}.flat article canvas,.flat #gl{display:none}
+.flat #stack,.flat #stack .wrap{height:auto;position:static}
+article div{display:grid;gap:10px}
+article small{font-size:15px;font-weight:700}
+article nav{gap:22px}article nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+
+#about{background:var(--ink);color:var(--bg)}
+#about .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(36px,7vw,110px);align-items:end}
+#about .say{font-size:clamp(26px,3.1vw,44px);font-weight:700;line-height:1.16;letter-spacing:-.015em}
+#about :focus-visible{outline-color:var(--bg)}
+dl{display:grid;gap:18px}
+dt{font-weight:800}
+#contact{scroll-margin-top:0}
+#contact .wrap{display:grid;gap:clamp(28px,4vw,56px)}
+#contact .mail{font-size:clamp(18px,6.8vw,92px);font-weight:800;letter-spacing:-.035em;line-height:1;text-decoration-thickness:.06em;overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;border-top:2px solid var(--rule);padding-top:18px}
+footer a,footer button{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px}
+footer span:last-child{margin-left:auto}
+
+@media(max-width:860px){
+  header nav a:is([href="#stack"],[href="#about"]){display:none}
+  #hero .wrap{padding-block:80px 10px}
+  h1{font-size:clamp(52px,16.5vw,104px)}
+  #hero h1{width:auto;max-width:5em}
+  #out{width:100%;min-height:128px;gap:4px;margin-bottom:6px}
+  #bar{flex-direction:column;align-items:stretch;gap:0}#devs{justify-content:space-between}#cols{margin-inline:-4px}#cols button{flex:1 1 0;width:auto}#cols i{width:26px;height:26px}
+  #deck{bottom:12px;right:12px}
+  #stack .wrap{justify-content:flex-end;gap:12px;padding-bottom:20px}
+  #stack h2{position:absolute;top:22px;font-size:34px}
+  #rows{width:100%}
+  #rows button{padding:8px 0;font-size:15px;line-height:1.35}
+  #rows b{font-size:19px}
+  #list,#about .wrap{grid-template-columns:minmax(0,1fr)}
+  article{grid-template-columns:minmax(0,132px) minmax(0,1fr)}
+  footer span:last-child{margin-left:0;width:100%}
+}
+nav{display:flex;gap:inherit}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="#hero">Apil Paudel</a>
+  <nav><a href="#work">Work</a><a href="#stack">Stack</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <button id="snd" aria-pressed="false">Sound off</button>
+</div></header>
+
+<main>
+<div id="stage">
+  <div id="hold"><canvas id="gl" role="img" aria-label="A see-through 3D gadget you can press, play and turn"></canvas></div>
+  <section id="hero"><div class="wrap">
+    <h1>Press any key</h1>
+    <div id="out" aria-live="polite"><p>Six projects sit under these keys. Click one, or just type. Turn the knob to change the plastic.</p></div>
+    <div id="bar"><div id="devs" role="group" aria-label="Device"></div><div id="cols" role="group" aria-label="Plastic"></div></div>
+  </div></section>
+  <section id="stack"><div class="wrap">
+    <h2>What’s inside</h2>
+    <div id="rows"></div>
+  </div></section>
+</div>
+
+<section id="work" class="band"><div class="wrap">
+  <div class="top"><h2>Work</h2><p>More on <a href="https://github.com/paudel-apil?tab=repositories">GitHub</a>.</p></div>
+  <div id="list"></div>
+</div></section>
+
+<section id="about" class="band"><div class="wrap">
+  <p class="say">I’m Apil. I build machine-learning projects and take them past the notebook, to an API, a database and a screen someone else can use.</p>
+  <dl>
+    <div><dt>Mostly working on</dt><dd>Text classification, semantic search and the services around them</dd></div>
+    <div><dt>Also exploring</dt><dd>Market signals, computer vision and reinforcement learning</dd></div>
+    <div><dt>Usual tools</dt><dd>Python, FastAPI, Qdrant, PostgreSQL, Docker</dd></div>
+  </dl>
+</div></section>
+
+<section id="contact" class="band"><div class="wrap">
+  <h2>Say hello</h2>
+  <div><a class="mail" href="mailto:paudelapil056@gmail.com">paudelapil056@gmail.com</a></div>
+  <footer><a href="https://github.com/paudel-apil">GitHub</a><a href="https://huggingface.co/paudelapil">Hugging Face</a><button id="copy">Copy email</button><button data-knob>Change the plastic</button><span id="flav">Tangerine</span></footer>
+</div></section>
+</main>
+<button id="deck" hidden>Pause the tape</button>
+
+<script>
+/* ---------- content: edit this block to change the site ---------- */
+// icon is an SVG path drawn in a 100 by 100 box; links are [label, address]
+const GH='https://github.com/paudel-apil/';
+const PROJECTS=[
+ {id:'tech-triage',name:'Tech Triage',line:'Sorts IT support tickets and suggests a fix.',more:'Each ticket is matched to one of 45 intent categories, given a priority and a department, and returned with a plan to resolve it and similar past tickets.',tech:'BGE-M3, XGBoost, Qdrant, FastAPI, Reflex',links:[['Code',GH+'Tech_Triage']],icon:'M14 30h72v13a7 7 0 0 0 0 14v13H14V57a7 7 0 0 0 0-14zM60 30v8M60 46v8M60 62v8M28 50h18'},
+ {id:'ticket-assistant',name:'Ticket Assistant',line:'Finds the categories in support tickets without labels.',more:'Clustering groups tickets by meaning, and vector search brings up similar ones from the past. It runs as an API with a small web interface.',tech:'UMAP, HDBSCAN, Qdrant, FastAPI, Streamlit',links:[['Code',GH+'Customer_Support_Ticket_Assistant']],icon:'M42 16a26 26 0 1 0 0 52a26 26 0 1 0 0-52M61 61l24 24M34 36h.1M50 36h.1M42 50h.1'},
+ {id:'nepse-signals',name:'NEPSE Signals',line:'Reads Nepal Stock Exchange charts and scores them.',more:'Technical indicators, candlestick patterns and an LSTM each score a stock, and the scores combine into one bullish or bearish signal. It is a probability, not advice.',tech:'Python, LSTM, Streamlit',links:[['Code',GH+'NEPSE_signal_indicator']],icon:'M26 24v12M26 64v12M18 36h16v28H18zM50 12v14M50 52v14M42 26h16v26H42zM74 32v14M74 72v14M66 46h16v26H66z'},
+ {id:'gesture-volume',name:'Gesture Volume',line:'Turns the volume up and down with two fingers.',more:'A webcam tracks the hand, and the gap between thumb and index finger sets the system volume.',tech:'Python, OpenCV, MediaPipe',links:[['Code',GH+'Gesture_Volume_Control']],icon:'M14 40h16l20-17v54L30 60H14zM64 38q9 12 0 24M76 27q17 23 0 46'},
+ {id:'pose-tracker',name:'Pose Tracker',line:'Follows a body on camera, joint by joint.',more:'It finds the body’s landmarks in each webcam frame and draws the skeleton over the live picture.',tech:'Python, OpenCV, MediaPipe',links:[['Code',GH+'Pose_Tracker']],icon:'M50 12a8 8 0 1 0 0 16a8 8 0 1 0 0-16M50 38v24M22 42h56M50 62L34 88M50 62l16 26'},
+ {id:'cartpole',name:'CartPole',line:'An agent that learns to balance a pole.',more:'It starts with no idea how the game works and improves by playing, using a method called proximal policy optimisation.',tech:'Python, OpenAI Gym, Stable-Baselines',links:[['Code',GH+'CartPole_DRL']],icon:'M26 56h48v18H26zM50 56L66 14M36 84h.1M64 84h.1'}
+];
+const LAYERS=[['the interface','Reflex, Streamlit'],['the APIs','FastAPI, Groq'],['the models and data','XGBoost, HDBSCAN, Qdrant, PostgreSQL'],['the hosting','Docker, Hugging Face Spaces']];
+const DEVICES={
+ keypad:{name:'Keypad',h:'Press any key',hint:'Six projects sit under these keys. Click one, or just type. Turn the knob to change the plastic.',parts:['Keycaps','Switches','Board','Case']},
+ handheld:{name:'Handheld',h:'Press start',hint:'Browse the projects with the arrows and open one with A. Start begins a game of snake, where the food is projects.',parts:['Front','Screen','Board','Case']},
+ tape:{name:'Tape',h:'Press play',hint:'Six projects, one tune each. Press play for sound, or drag the reels to wind through.',parts:['Lid','Cassette','Motor','Case']}
+};
+/* dark:true keeps a plastic dark in both day and night; glow is the colour of its lights */
+const FLAVOURS=[
+ {name:'Tangerine',pop:'#ff5a00',att:'#ff9a2e',cap:'#ffd9b8',lite:'#ffc9d8',deep:'#2e0814'},
+ {name:'Bondi',pop:'#0098ad',att:'#17b9d6',cap:'#c4f3f2',lite:'#e2f06b',deep:'#04272d'},
+ {name:'Grape',pop:'#6a35e8',att:'#8d62ff',cap:'#e0d2ff',lite:'#ffbf9b',deep:'#1f0d45'},
+ {name:'Lime',pop:'#74c400',att:'#a4e81c',cap:'#eaffb8',lite:'#bfe4ff',deep:'#0b2440'},
+ {name:'Clear',pop:'#e4eef2',att:'#ffffff',cap:'#ffffff',lite:'#ff6a4d',deep:'#2f0604'},
+ {name:'Smoke',dark:true,pop:'#565c66',att:'#a9b2bd',cap:'#d5dbe0',lite:'#eceef0',deep:'#101113',glow:'#ff3b30'},
+ {name:'Deep sea',dark:true,pop:'#0b5fe0',att:'#3aa0ff',cap:'#b4e0ff',lite:'#d3eaff',deep:'#03132e',glow:'#3df2d2'},
+ {name:'Oxblood',dark:true,pop:'#b0122c',att:'#ff4058',cap:'#ffc0b5',lite:'#ffdcd3',deep:'#17060a',glow:'#ff8a5c'},
+ {name:'Moss',dark:true,pop:'#1f8a4c',att:'#55d888',cap:'#cdf6d2',lite:'#e0f6da',deep:'#07170e',glow:'#d9ff52'},
+ {name:'Eclipse',dark:true,pop:'#8f22b0',att:'#dc66ff',cap:'#f4caff',lite:'#f8e0ff',deep:'#170722',glow:'#ff9f45'}
+];
+/* ---------- page ---------- */
+const $=s=>document.querySelector(s),root=document.documentElement;
+$('#list').innerHTML=PROJECTS.map(p=>`<article id="${p.id}"><div><canvas width="480" height="480" aria-hidden="true"></canvas><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${p.icon}"/></svg></div><div><h3>${p.name}</h3><p>${p.line} ${p.more}</p><small>${p.tech}</small><nav aria-label="${p.name} links">${p.links.map(([t,u])=>`<a href="${u}" aria-label="${t}: ${p.name}">${t}</a>`).join('')}</nav></div></article>`).join('');
+$('#rows').innerHTML=LAYERS.map((l,i)=>`<button data-layer="${i}"><b></b>${l[1]}</button>`).join('');
+$('#devs').innerHTML=Object.entries(DEVICES).map(([k,d])=>`<button data-dev="${k}">${d.name}</button>`).join('');
+$('#cols').innerHTML=FLAVOURS.map((f,i)=>`<button data-col="${i}" aria-label="${f.name}" title="${f.name}"><i style="--p:${f.pop};--g:${f.dark?f.deep:f.lite}"></i></button>`).join('');
+let flav=6,device='keypad',onFlavour=()=>{},onDevice=()=>{};
+const save=()=>{try{localStorage.setItem('look',JSON.stringify({plastic:FLAVOURS[flav].name,device}))}catch(e){}};
+try{
+  const l=JSON.parse(localStorage.getItem('look')||'null');
+  if(l){flav=Math.max(0,FLAVOURS.findIndex(f=>f.name===l.plastic));if(DEVICES[l.device])device=l.device}
+}catch(e){}
+const mark=(sel,on)=>document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',on(b.dataset)));
+function setFlavour(i,keep=true){
+  flav=(i+FLAVOURS.length)%FLAVOURS.length;const f=FLAVOURS[flav];
+  root.style.setProperty('--lite',f.lite);root.style.setProperty('--deep',f.deep);root.style.colorScheme=f.dark?'dark':'';
+  $('#flav').textContent=f.name+' plastic';mark('[data-col]',d=>+d.col===flav);if(keep)save();onFlavour();
+}
+function setDevice(k,keep=true){
+  device=k;const d=DEVICES[k];$('h1').textContent=d.h;$('#out').innerHTML=`<p>${d.hint}</p>`;
+  document.querySelectorAll('#rows b').forEach((b,i)=>b.textContent=`${d.parts[i]}: ${LAYERS[i][0]}`);
+  mark('[data-dev]',x=>x.dev===k);if(keep)save();onDevice(k);
+}
+const markRow=n=>document.querySelectorAll('#rows button').forEach((b,i)=>b.setAttribute('aria-current',i===n));
+setFlavour(flav,false);setDevice(device,false);
+document.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>setFlavour(+b.dataset.col));
+document.querySelectorAll('[data-dev]').forEach(b=>b.onclick=()=>{setDevice(b.dataset.dev);b.blur()});
+$('[data-knob]').onclick=()=>setFlavour(flav+1);
+$('#copy').onclick=async ev=>{const b=ev.currentTarget,t=b.textContent;try{await navigator.clipboard.writeText('paudelapil056@gmail.com');b.textContent='Copied'}catch(e){b.textContent='Select the address above to copy it'}setTimeout(()=>b.textContent=t,2000)};
+function show(i){const p=PROJECTS[i];$('#out').innerHTML=`<h2>${p.name}</h2><p>${p.line}</p><a href="#${p.id}">More about ${p.name}</a>`}
+</script>
+<script src="vendor/three.min.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/keypad.js"></script>
+<script src="js/handheld.js"></script>
+<script src="js/tape.js"></script>
+<script src="js/stage.js"></script>
+</body>
+</html>
