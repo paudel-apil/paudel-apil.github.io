@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Apil Paudel</title>
-<meta name="description" content="Apil Paudel builds machine-learning projects you can use: support-ticket triage, NEPSE stock signals and camera tools. An interactive 3D portfolio.">
+<meta name="description" content="Apil Paudel, a BSc CSIT student and AI trainee in Lalitpur, Nepal, builds machine-learning projects you can use: support-ticket triage, NEPSE stock signals and camera tools. An interactive 3D portfolio.">
 <link rel="canonical" href="https://paudel-apil.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Apil Paudel">
@@ -87,7 +87,13 @@ article small{font-size:15px;font-weight:700}
 article nav{gap:22px}article nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 
 #about{background:var(--ink);color:var(--bg)}
-#about .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(36px,7vw,110px);align-items:end}
+#about .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(36px,7vw,110px);align-items:start}
+#about .me{display:grid;gap:clamp(36px,5vw,64px)}
+.job{display:grid;gap:16px;padding-top:clamp(20px,2.6vw,32px);border-top:2px solid color-mix(in srgb,var(--bg) 28%,transparent)}
+.job dl{gap:6px}.job dl div{display:flex;flex-wrap:wrap;gap:0 .5em}
+.job ul{list-style:none;display:grid;gap:12px;max-width:62ch}
+.job li{position:relative;padding-left:1.2em}
+.job li::before{content:"";position:absolute;left:0;top:.62em;width:.42em;height:.42em;border-radius:50%;background:currentColor}
 #about .say{font-size:clamp(26px,3.1vw,44px);font-weight:700;line-height:1.16;letter-spacing:-.015em}
 #about :focus-visible{outline-color:var(--bg)}
 dl{display:grid;gap:18px}
@@ -147,18 +153,36 @@ nav{display:flex;gap:inherit}
 </div></section>
 
 <section id="about" class="band"><div class="wrap">
-  <p class="say">I’m Apil. I build machine-learning projects and take them past the notebook, to an API, a database and a screen someone else can use.</p>
+  <div class="me">
+    <p class="say">I’m Apil, a BSc CSIT student in Lalitpur, Nepal. Machine learning has always been my thing, and I like taking it past the notebook, to an API, a database and a screen someone else can use.</p>
+    <div class="job">
+      <h3>FoneNXT</h3>
+      <dl>
+        <div><dt>AI trainee</dt><dd>Now, full time</dd></div>
+        <div><dt>AI intern</dt><dd>February to August 2026</dd></div>
+      </dl>
+      <ul>
+        <li>A real-time Nepali voice pipeline: speech recognition, an LLM and speech synthesis streaming over WebSockets, which you can interrupt, pause and resume by voice.</li>
+        <li>Nepali speech recognition fine-tuned on more than 250 hours of audio, with speaker diarization to tell the speakers in a recording apart.</li>
+        <li>Support-ticket classification with no labelled data, using embeddings, clustering and vector search; it reached 96.7% accuracy.</li>
+        <li>Document detection that turns a photo taken at an angle into a flat, top-down page.</li>
+      </ul>
+    </div>
+  </div>
   <dl>
-    <div><dt>Mostly working on</dt><dd>Text classification, semantic search and the services around them</dd></div>
+    <div><dt>Mostly working on</dt><dd>Nepali speech, text classification, semantic search and the services around them</dd></div>
     <div><dt>Also exploring</dt><dd>Market signals, computer vision and reinforcement learning</dd></div>
-    <div><dt>Usual tools</dt><dd>Python, FastAPI, Qdrant, PostgreSQL, Docker</dd></div>
+    <div><dt>Usual tools</dt><dd>Python, PyTorch, FastAPI, Qdrant, PostgreSQL, Docker</dd></div>
+    <div><dt>Studying</dt><dd>BSc CSIT</dd></div>
+    <div><dt>Speaks</dt><dd>Nepali and English</dd></div>
+    <div><dt>Away from code</dt><dd>Games, and reading, mostly fiction</dd></div>
   </dl>
 </div></section>
 
 <section id="contact" class="band"><div class="wrap">
   <h2>Say hello</h2>
   <div><a class="mail" href="mailto:paudelapil056@gmail.com">paudelapil056@gmail.com</a></div>
-  <footer><a href="https://github.com/paudel-apil">GitHub</a><a href="https://huggingface.co/paudelapil">Hugging Face</a><button id="copy">Copy email</button><button data-knob>Change the plastic</button><span id="flav">Tangerine</span></footer>
+  <footer><a href="https://github.com/paudel-apil">GitHub</a><a href="https://huggingface.co/paudelapil">Hugging Face</a><a href="https://www.linkedin.com/in/apil-paudel92/">LinkedIn</a><button id="copy">Copy email</button><button data-knob>Change the plastic</button><span id="flav">Tangerine</span></footer>
 </div></section>
 </main>
 <button id="deck" hidden>Pause the tape</button>
