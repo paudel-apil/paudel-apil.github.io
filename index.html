@@ -94,7 +94,7 @@ dl{display:grid;gap:18px}
 dt{font-weight:800}
 #contact{scroll-margin-top:0}
 #contact .wrap{display:grid;gap:clamp(28px,4vw,56px)}
-#contact .mail{font-size:clamp(28px,9vw,128px);font-weight:800;letter-spacing:-.035em;line-height:1;text-decoration-thickness:.06em;overflow-wrap:anywhere}
+#contact .mail{font-size:clamp(18px,6.8vw,92px);font-weight:800;letter-spacing:-.035em;line-height:1;text-decoration-thickness:.06em;overflow-wrap:anywhere}
 footer{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;border-top:2px solid var(--rule);padding-top:18px}
 footer a,footer button{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px}
 footer span:last-child{margin-left:auto}
@@ -157,8 +157,8 @@ nav{display:flex;gap:inherit}
 
 <section id="contact" class="band"><div class="wrap">
   <h2>Say hello</h2>
-  <div><a class="mail" href="https://github.com/paudel-apil">@paudel-apil</a></div>
-  <footer><a href="https://github.com/paudel-apil">GitHub</a><a href="https://huggingface.co/paudelapil">Hugging Face</a><button id="copy">Copy link to this site</button><button data-knob>Change the plastic</button><span id="flav">Tangerine</span></footer>
+  <div><a class="mail" href="mailto:paudelapil056@gmail.com">paudelapil056@gmail.com</a></div>
+  <footer><a href="https://github.com/paudel-apil">GitHub</a><a href="https://huggingface.co/paudelapil">Hugging Face</a><button id="copy">Copy email</button><button data-knob>Change the plastic</button><span id="flav">Tangerine</span></footer>
 </div></section>
 </main>
 <button id="deck" hidden>Pause the tape</button>
@@ -222,7 +222,7 @@ setFlavour(flav,false);setDevice(device,false);
 document.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>setFlavour(+b.dataset.col));
 document.querySelectorAll('[data-dev]').forEach(b=>b.onclick=()=>{setDevice(b.dataset.dev);b.blur()});
 $('[data-knob]').onclick=()=>setFlavour(flav+1);
-$('#copy').onclick=async ev=>{const b=ev.currentTarget,t=b.textContent;try{await navigator.clipboard.writeText('https://paudel-apil.github.io/');b.textContent='Copied'}catch(e){b.textContent='Copy it from the address bar'}setTimeout(()=>b.textContent=t,2000)};
+$('#copy').onclick=async ev=>{const b=ev.currentTarget,t=b.textContent;try{await navigator.clipboard.writeText('paudelapil056@gmail.com');b.textContent='Copied'}catch(e){b.textContent='Select the address above to copy it'}setTimeout(()=>b.textContent=t,2000)};
 function show(i){const p=PROJECTS[i];$('#out').innerHTML=`<h2>${p.name}</h2><p>${p.line}</p><a href="#${p.id}">More about ${p.name}</a>`}
 </script>
 <script src="vendor/three.min.js"></script>
