@@ -18,6 +18,7 @@ Everything is in `index.html`:
 
 - **Projects, tools and colours:** the block marked "edit this block to change the site". A project's name, icon and text also appear on its key, on the handheld's screen and on its tape.
 - **About and contact:** the sections with those ids.
+- **Fonts:** `--display` (titles and keys) and `--text` (reading text) at the top of the styles, plus the Google Fonts link above them. The devices use the same two.
 
 The devices are built for exactly six projects.
 

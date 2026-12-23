@@ -101,5 +101,5 @@ const sizeWatch=new ResizeObserver(size);sizeWatch.observe(cv);
 const outWatch=new ResizeObserver(()=>{box=null;wake=3});outWatch.observe($('#out'));
 addEventListener('scroll',()=>{wake=3},{passive:true});
 size();recolour();dev.hello?.();requestAnimationFrame(frame);
-document.fonts?.load('800 100px "National Park"').then(()=>{box=null;recolour()},()=>{});
+Promise.all([['700',Kit.font.display],['700',Kit.font.text],['800',Kit.font.text]].map(([w,f])=>document.fonts.load(`${w} 40px ${f}`))).then(()=>{box=null;recolour()},()=>{});
 }catch(err){console.error(err);root.classList.add('flat')}
