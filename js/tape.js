@@ -51,7 +51,7 @@ function label(){
   const {g,t}=lab,f=Kit.flavour(),d=Kit.dark,ink=d?f.deep:f.deep,p=PROJECTS[track];g.clearRect(0,0,1056,200);g.fillStyle=f.cap;g.beginPath();g.roundRect(0,0,1056,200,26);g.fill();
   g.fillStyle='#'+new T.Color(f.pop).getHexString();g.fillRect(0,164,1056,20);
   g.strokeStyle=g.fillStyle=ink;g.lineWidth=8;g.lineCap=g.lineJoin='round';g.save();g.translate(34,22);g.scale(1.2,1.2);g.stroke(new Path2D(p.icon));g.restore();
-  g.font='800 92px "National Park",Nunito,sans-serif';g.textBaseline='middle';g.fillText(p.name,184,86);g.textAlign='right';g.font='700 46px "National Park",Nunito,sans-serif';g.fillText(`Track ${track+1} of 6`,1020,88);g.textAlign='left';t.needsUpdate=true;dirty=false}
+  let z=76;do g.font=`700 ${z}px ${Kit.font.display}`;while(g.measureText(p.name).width>530&&(z-=4)>30);g.textBaseline='middle';g.fillText(p.name,184,86);g.textAlign='right';g.font=`700 42px ${Kit.font.text}`;g.fillText(`Track ${track+1} of 6`,1020,88);g.textAlign='left';t.needsUpdate=true;dirty=false}
 Kit.paints.push(()=>dirty=true);
 Kit.devices.tape={
   layers:[lid,deck,brd,base],hits,yaw:-.36,el:[.98,.46],flat:[6.3,5.5],open:[6.6,7.5],shadow:[1.06,1.1],

@@ -31,7 +31,7 @@ function start(){mode='game';snake=[[5,6],[4,6],[3,6]];dir=next=[1,0];score=0;ov
 function icon(g,i,x,y,s,w){g.save();g.translate(x,y);g.scale(s/100,s/100);g.lineWidth=w;g.lineCap=g.lineJoin='round';g.stroke(new Path2D(PROJECTS[i].icon));g.restore()}
 function draw(){
   const f=Kit.flavour(),dark=Kit.dark,{g,t}=scr,bg=dark?f.deep:f.cap,ink=dark?f.lite:f.deep,hot='#'+Kit.accent(f,dark).getHexString();
-  const text=(s,x,y,z,a='left',c=ink)=>{g.font=`800 ${z}px "National Park",Nunito,sans-serif`;g.textAlign=a;g.fillStyle=c;g.fillText(s,x,y)};
+  const text=(s,x,y,z,a='left',c=ink)=>{g.font=`800 ${z}px ${Kit.font.text}`;g.textAlign=a;g.fillStyle=c;g.fillText(s,x,y)};
   g.fillStyle=bg;g.fillRect(0,0,480,432);g.textBaseline='alphabetic';g.strokeStyle=ink;
   if(mode==='menu'){
     PROJECTS.forEach((p,i)=>{const y=22+i*54;if(i===at){g.fillStyle=hot;g.beginPath();g.roundRect(16,y,280,48,12);g.fill()}

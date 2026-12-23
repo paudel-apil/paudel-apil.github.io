@@ -1,7 +1,7 @@
 /* Shared parts for every device: renderer, plastics, shapes, circuit boards and sound.
    Uses THREE and, from index.html, FLAVOURS, PROJECTS, root and $. */
 {
-const T=THREE,cv=$('#gl');
+const T=THREE,cv=$('#gl'),face=n=>getComputedStyle(root).getPropertyValue(n).trim(),font={display:face('--display'),text:face('--text')};
 const gl=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});gl.toneMapping=T.NoToneMapping;
 function env(r){ // a grey room with softboxes, baked for one renderer
   const room=new T.Scene();room.add(new T.Mesh(new T.SphereGeometry(20,32,16),new T.MeshBasicMaterial({color:0x8d8d92,side:T.BackSide})));
@@ -57,7 +57,7 @@ function legend(k,wide){
   const {c,g,t}=canvasTex(wide?768:256,256);
   paints.push((f,dark)=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,256);g.fillStyle=g.strokeStyle=k.invert?(dark?f.deep:f.lite):(dark?f.lite:f.deep);
     if(k.icon){g.scale(2.56,2.56);g.lineWidth=k.fat||8;g.lineCap=g.lineJoin='round';const p=new Path2D(k.icon);k.fill&&g.fill(p);g.stroke(p)}
-    else{g.font=`800 ${k.size||(wide?150:140)}px "National Park",Nunito,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(k.text,c.width/2,134)}
+    else{g.font=`700 ${k.size||(wide?122:104)}px ${font.display}`;g.textAlign='center';g.textBaseline='middle';g.fillText(k.text,c.width/2,134)}
     t.needsUpdate=true});
   return new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false});
 }
@@ -107,7 +107,7 @@ const audio={
   clack(v=1){audio.noise(1500+500*v+Math.random()*250,.55*v)}
 };
 /* ---- motion: ease a value toward a goal and remember that something still moves ---- */
-const Kit={T,cv,gl,env,M,H,capGeo,decalGeo,discGeo,rr,slab,mesh,cyl,legend,board,tray,canvasTex,paints,paint,accent,audio,
+const Kit={T,cv,gl,font,env,M,H,capGeo,decalGeo,discGeo,rr,slab,mesh,cyl,legend,board,tray,canvasTex,paints,paint,accent,audio,
   coil:new T.TubeGeometry(new Coil(),90,.017,6),houseG:slab(rr(.56,.56,.08),.2,.03),stemG:new T.CylinderGeometry(.075,.09,.34,20),ledG:new T.CylinderGeometry(.21,.21,.02,24),
   calm:matchMedia('(prefers-reduced-motion: reduce)'),moving:false,dark:false,flavour:()=>FLAVOURS[flav],
   to(a,b,r=.14){if(Kit.calm.matches)r=1;const d=b-a;if(Math.abs(d)<.0006)return b;Kit.moving=true;return a+d*r},

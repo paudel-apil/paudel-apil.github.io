@@ -15,19 +15,24 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap">
 <style>
 /* lite and deep swap roles between the day and night themes; the script sets both from the chosen plastic */
-:root{color-scheme:light dark;--lite:#ffc9d8;--deep:#2e0814;--bg:light-dark(var(--lite),var(--deep));--ink:light-dark(var(--deep),var(--lite));--rule:color-mix(in srgb,var(--ink) 28%,transparent)}
+/* change the site's fonts here and in the stylesheet link above; the devices read these too */
+:root{--display:"Unbounded","Arial Rounded MT Bold",system-ui,sans-serif;--text:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light dark;--lite:#ffc9d8;--deep:#2e0814;--bg:light-dark(var(--lite),var(--deep));--ink:light-dark(var(--deep),var(--lite));--rule:color-mix(in srgb,var(--ink) 28%,transparent)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "National Park","Nunito","Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--text);overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
-h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1;text-wrap:balance}
-h1{font-size:clamp(56px,9.4vw,136px);line-height:.86;letter-spacing:-.035em}
-h2{font-size:clamp(36px,4.6vw,64px)}
-h3{font-size:clamp(28px,2.6vw,38px)}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+/* even right edges: words are spaced, and long ones hyphenated, so every full line ends at the same point */
+p,li{text-align:justify;hyphens:auto;hyphenate-limit-chars:7 3 3}
+/* one or two short lines are balanced instead, as spacing them out would leave gaps */
+#work .top p,#out h2+p{text-align:start;text-wrap:balance;hyphens:manual}
+h1{font-size:clamp(48px,6.6vw,96px);line-height:1;letter-spacing:-.045em}
+h2{font-size:clamp(30px,3.7vw,52px)}
+h3{font-size:clamp(21px,1.9vw,27px)}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
 :focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
@@ -37,7 +42,7 @@ header{position:absolute;inset:0 0 auto;z-index:3}
 header .wrap{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);height:72px}
 header a,header button{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
 header a:hover,header button:hover{text-decoration:underline}
-header .wrap>a{margin-right:auto;font-weight:800;font-size:20px}
+header .wrap>a{margin-right:auto;font:600 17px var(--display);letter-spacing:-.03em}
 
 /* stage: one sticky canvas behind the hero and the stack section */
 #stage{position:relative}
@@ -50,14 +55,14 @@ header .wrap>a{margin-right:auto;font-weight:800;font-size:20px}
 #hero .wrap{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(88px,13svh,130px) clamp(16px,3svh,28px)}
 #hero h1{width:min-content}
 #out{width:min(35ch,36vw);min-height:150px;margin-top:auto;margin-bottom:clamp(14px,3svh,28px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
-#out h2{font-size:clamp(28px,2.8vw,40px)}
+#out h2{font-size:clamp(22px,2.1vw,30px)}
 #out a,#out button{font-weight:700;text-decoration:underline;text-decoration-thickness:2px}
 #out>a{display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
 
 #bar{display:flex;align-items:center;justify-content:space-between;gap:8px 28px}
 #devs,#cols{display:flex;pointer-events:auto}
 #devs{gap:22px}
-#devs button{min-height:44px;font-size:19px;font-weight:700;border-bottom:3px solid transparent}
+#devs button{min-height:44px;font:600 16px var(--display);letter-spacing:-.02em;border-bottom:3px solid transparent}
 #devs button:hover{border-color:var(--rule)}#devs button[aria-pressed=true]{border-color:var(--ink)}
 #cols button{width:44px;height:44px;display:grid;place-items:center;flex:none}
 #cols i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--p) 0 46%,var(--g) 48%);border:2px solid var(--rule);transition:transform .15s}
@@ -70,21 +75,22 @@ header .wrap>a{margin-right:auto;font-weight:800;font-size:20px}
 #stack h2{max-width:9em}
 #rows{width:min(430px,42vw)}
 #rows button{display:block;width:100%;padding:14px 0;border-top:2px solid var(--rule);opacity:.72;transition:opacity .2s}
-#rows b{display:block;font-size:24px;font-weight:800;line-height:1.2}
+#rows b{display:block;font:600 19px/1.35 var(--display);letter-spacing:-.03em}
 #rows button[aria-current=true]{opacity:1;border-color:var(--ink)}
 #rows button[aria-current=true] b::after{content:"";display:inline-block;width:.55em;height:.55em;margin-left:.45em;border-radius:50%;background:var(--ink)}
 
 .band{padding-block:clamp(72px,10vw,150px)}
 #work .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(24px,4vw,56px)}
 #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,80px)}
-article{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:center;padding-block:clamp(20px,2.6vw,36px);border-top:2px solid var(--rule);scroll-margin-top:24px}
+article{display:grid;grid-template-columns:clamp(104px,11vw,150px) minmax(0,1fr);gap:clamp(10px,1.2vw,16px) clamp(14px,2vw,28px);align-content:start;align-items:center;padding-block:clamp(20px,2.6vw,36px);border-top:2px solid var(--rule);scroll-margin-top:24px}
 article canvas{display:block;width:100%;aspect-ratio:1;cursor:pointer}
 article svg{display:none;width:60%;margin:auto;fill:none;stroke:currentColor;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
 .flat article svg{display:block}.flat #bar{display:none}.flat article canvas,.flat #gl{display:none}
 .flat #stack,.flat #stack .wrap{height:auto;position:static}
 article div{display:grid;gap:10px}
-article small{font-size:15px;font-weight:700}
-article nav{gap:22px}article nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+article>p,article>nav{grid-column:1/-1}
+article small{font-size:15px;font-weight:600;line-height:1.45}
+article nav{flex-wrap:wrap;gap:0 22px}article nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 
 #about{background:var(--ink);color:var(--bg)}
 #about .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(36px,7vw,110px);align-items:start}
@@ -94,13 +100,13 @@ article nav{gap:22px}article nav a{display:inline-flex;align-items:center;min-he
 .job ul{list-style:none;display:grid;gap:12px;max-width:62ch}
 .job li{position:relative;padding-left:1.2em}
 .job li::before{content:"";position:absolute;left:0;top:.62em;width:.42em;height:.42em;border-radius:50%;background:currentColor}
-#about .say{font-size:clamp(26px,3.1vw,44px);font-weight:700;line-height:1.16;letter-spacing:-.015em}
+#about .say{font-size:clamp(20px,2.1vw,29px);font-weight:600;line-height:1.42;letter-spacing:-.01em}
 #about :focus-visible{outline-color:var(--bg)}
 dl{display:grid;gap:18px}
-dt{font-weight:800}
+dt{font-weight:700}
 #contact{scroll-margin-top:0}
 #contact .wrap{display:grid;gap:clamp(28px,4vw,56px)}
-#contact .mail{font-size:clamp(18px,6.8vw,92px);font-weight:800;letter-spacing:-.035em;line-height:1;text-decoration-thickness:.06em;overflow-wrap:anywhere}
+#contact .mail{font:600 clamp(15px,4.9vw,66px)/1.15 var(--display);letter-spacing:-.05em;text-decoration-thickness:.06em;overflow-wrap:anywhere}
 footer{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;border-top:2px solid var(--rule);padding-top:18px}
 footer a,footer button{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px}
 footer span:last-child{margin-left:auto}
@@ -108,18 +114,17 @@ footer span:last-child{margin-left:auto}
 @media(max-width:860px){
   header nav a:is([href="#stack"],[href="#about"]){display:none}
   #hero .wrap{padding-block:80px 10px}
-  h1{font-size:clamp(52px,16.5vw,104px)}
-  #hero h1{width:auto;max-width:5em}
+  h1{font-size:clamp(40px,12.4vw,84px)}
+  #hero h1{width:auto;max-width:6em}
   #out{width:100%;min-height:128px;gap:4px;margin-bottom:6px}
   #bar{flex-direction:column;align-items:stretch;gap:0}#devs{justify-content:space-between}#cols{margin-inline:-4px}#cols button{flex:1 1 0;width:auto}#cols i{width:26px;height:26px}
   #deck{bottom:12px;right:12px}
   #stack .wrap{justify-content:flex-end;gap:12px;padding-bottom:20px}
-  #stack h2{position:absolute;top:22px;font-size:34px}
+  #stack h2{position:absolute;top:22px;font-size:28px}
   #rows{width:100%}
   #rows button{padding:8px 0;font-size:15px;line-height:1.35}
-  #rows b{font-size:19px}
+  #rows b{font-size:15px}
   #list,#about .wrap{grid-template-columns:minmax(0,1fr)}
-  article{grid-template-columns:minmax(0,132px) minmax(0,1fr)}
   footer span:last-child{margin-left:0;width:100%}
 }
 nav{display:flex;gap:inherit}
@@ -220,7 +225,7 @@ const FLAVOURS=[
 ];
 /* ---------- page ---------- */
 const $=s=>document.querySelector(s),root=document.documentElement;
-$('#list').innerHTML=PROJECTS.map(p=>`<article id="${p.id}"><div><canvas width="480" height="480" aria-hidden="true"></canvas><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${p.icon}"/></svg></div><div><h3>${p.name}</h3><p>${p.line} ${p.more}</p><small>${p.tech}</small><nav aria-label="${p.name} links">${p.links.map(([t,u])=>`<a href="${u}" aria-label="${t}: ${p.name}">${t}</a>`).join('')}</nav></div></article>`).join('');
+$('#list').innerHTML=PROJECTS.map(p=>`<article id="${p.id}"><div><canvas width="480" height="480" aria-hidden="true"></canvas><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${p.icon}"/></svg></div><div><h3>${p.name}</h3><small>${p.tech}</small></div><p>${p.line} ${p.more}</p><nav aria-label="${p.name} links">${p.links.map(([t,u])=>`<a href="${u}" aria-label="${t}: ${p.name}">${t}</a>`).join('')}</nav></article>`).join('');
 $('#rows').innerHTML=LAYERS.map((l,i)=>`<button data-layer="${i}"><b></b>${l[1]}</button>`).join('');
 $('#devs').innerHTML=Object.entries(DEVICES).map(([k,d])=>`<button data-dev="${k}">${d.name}</button>`).join('');
 $('#cols').innerHTML=FLAVOURS.map((f,i)=>`<button data-col="${i}" aria-label="${f.name}" title="${f.name}"><i style="--p:${f.pop};--g:${f.dark?f.deep:f.lite}"></i></button>`).join('');
